@@ -1,0 +1,19 @@
+{
+  "name": "paypilot-ai",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @paypilot/server\" \"npm run dev -w @paypilot/web\"",
+    "dev:web": "npm run dev -w @paypilot/web",
+    "dev:server": "npm run dev -w @paypilot/server",
+    "build": "npm run build -w @paypilot/shared && npm run build -w @paypilot/server && npm run build -w @paypilot/web",
+    "typecheck": "npm run typecheck -w @paypilot/shared && npm run typecheck -w @paypilot/server && npm run typecheck -w @paypilot/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
